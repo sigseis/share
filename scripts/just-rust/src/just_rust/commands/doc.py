@@ -113,7 +113,7 @@ class DocCmd:
                 f'    <a href="https://docs.rs/{project_name}"><img src="https://docs.rs/{project_name}/badge.svg" alt="docs.rs"></a>\n'
             )
             readme.write(
-                f'    <a href="https://deps.rs/crate/{project_name}/latest"><img src="https://deps.rs/crate/{project_name}/status.svg" alt="deps.rs"></a>\n'
+                f'    <a href="https://deps.rs/crate/{project_name}/latest"><img src="https://deps.rs/crate/{project_name}/latest/status.svg" alt="deps.rs"></a>\n'
             )
             readme.write("</div>\n\n")
             readme.write(f"# {project_name}\n")
