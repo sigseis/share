@@ -96,8 +96,18 @@ class TestCmd:
                 )
             doc_cmd.generate_and_test()
         else:
+            targets_only = self.targets.cli(features=False)
             proc.check(
-                ["cargo", "clippy", targets, verbose, "--", "-D", "warnings"],
+                [
+                    "cargo",
+                    "clippy",
+                    targets_only,
+                    "--all-features",
+                    verbose,
+                    "--",
+                    "-D",
+                    "warnings",
+                ],
                 ["cargo", "hack", "test", targets, verbose],
             )
 
