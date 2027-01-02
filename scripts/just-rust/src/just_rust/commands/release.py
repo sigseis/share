@@ -139,10 +139,11 @@ class ReleaseCmd:
                 raise ReleaseException(
                     f"current live version ({live_version}) is greater than the local version ({self.toml.version})",
                 )
-            if self.toml.version.major > live_version.major and not self.brave:
-                raise ScaredException(
-                    f"breaking change: major version bump from {live_version} to {self.toml.version}"
-                )
+            if self.toml.version.major > live_version.major:
+                if not self.brave:
+                    raise ScaredException(
+                        f"breaking change: major version bump from {live_version} to {self.toml.version}"
+                    )
                 if self.toml.version.major != live_version.major + 1:
                     raise ReleaseException(
                         f"current live version ({live_version}) is two major versions greater than the local version ({self.toml.version})"
@@ -151,10 +152,11 @@ class ReleaseCmd:
                     raise ReleaseException(
                         f"the proposed local version ({self.toml.version}) contains a major bump, but does not reset minor and patch to 0"
                     )
-            if self.toml.version.minor > live_version.minor and not self.brave:
-                raise ScaredException(
-                    f"breaking change: minor version bump from {live_version} to {self.toml.version}"
-                )
+            if self.toml.version.minor > live_version.minor:
+                if not self.brave:
+                    raise ScaredException(
+                        f"breaking change: minor version bump from {live_version} to {self.toml.version}"
+                    )
                 if self.toml.version.minor != live_version.minor + 1:
                     raise ReleaseException(
                         f"current live version ({live_version}) is two minor versions greater than the local version ({self.toml.version})"
